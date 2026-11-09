@@ -90,6 +90,7 @@ If an explicit EGM request or a recovered earlier opt-in has ambiguous feature o
 For a natural-language request, load the skill from the configured Prime skill root and report a missing installation rather than searching other copies.
 The direct `/skill:egm-design-check <document-path>` invocation checks only the named document and explicitly selected companions; neither form adds an implementation gate or changes the existing approval loop.
 Keep selection for the current feature in ordinary recovery context, not as a global preference.
+For an explicit natural-language drift check of a named implemented spec, use `egm-drift-check` once; do not run it from a mention, installation, or feature completion.
 
 ## Coding Discipline
 

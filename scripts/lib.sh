@@ -16,7 +16,7 @@ LOCAL_SKILLS=(jira-fu routing-model-tiers cross-checking-claims search-fu
               finishing-a-development-branch systematic-debugging
               confluence-diagrams de-slop generating-design-doc low-level-design
               clean-architecture clean-coding ddd-expert design-patterns-expert
-              pragmatic-engineer system-designing egm-design-check)
+              pragmatic-engineer system-designing egm-design-check egm-drift-check)
 
 HARNESSES=(prime)
 
@@ -102,22 +102,23 @@ link_skill_tree() {
     mkdir -p "$dest_root"
     for d in "$src"/*/; do
         [ -f "$d/SKILL.md" ] || continue
-        [ "$(basename "$d")" != egm-design-check ] || continue
+        case "$(basename "$d")" in egm-design-check|egm-drift-check) continue ;; esac
         link_into "${d%/}" "$dest_root/$(basename "$d")"
     done
 }
 
-# Refuse any destination except an absent path or this exact local skill link.
+# Refuse either EGM destination unless absent or linked to its exact local skill.
 guard_egm_skill_destination() {
-    local dest="$1/egm-design-check"
-    if [ ! -e "$dest" ] && [ ! -L "$dest" ]; then
-        return 0
-    fi
-    if links_to "$dest" "$REPO_ROOT/skills/egm-design-check"; then
-        return 0
-    fi
-    warn "occupied EGM skill destination: $dest"
-    return 1
+    local dest_root=$1 skill dest
+    for skill in egm-design-check egm-drift-check; do
+        dest="$dest_root/$skill"
+        if [ -e "$dest" ] || [ -L "$dest" ]; then
+            if ! links_to "$dest" "$REPO_ROOT/skills/$skill"; then
+                warn "occupied EGM skill destination: $dest"
+                return 1
+            fi
+        fi
+    done
 }
 
 # link_local_skills DIR — symlink this repo's skills into Prime skills.

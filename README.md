@@ -53,7 +53,7 @@ rendered instructions is authoritative.
 
 ## Skills this repo ships
 
-All 25 skills listed below live under this repository’s `skills/` directory and
+All 26 skills listed below live under this repository’s `skills/` directory and
 are symlinked into Prime Agent. The old `~/.swe-skills` checkout is not needed
 for installation or update. These commands do not clone or fetch `swe-skills`.
 
@@ -88,6 +88,7 @@ checkout can break those links.
 | `pragmatic-engineer` | Comparing options by reversibility, duplication, feedback, and risk. |
 | `system-designing` | Designing distributed services around traffic, storage, consistency, and failure. |
 | `egm-design-check` | Running an EGM design check when the user explicitly requests it for the current full-path feature or a named existing document. |
+| `egm-drift-check` | Comparing one named approved, implemented spec with source on explicit request; read-only and manual. |
 
 Repository-owned skills link after Superpowers, so the local
 `using-superpowers`, `systematic-debugging`, and
@@ -103,9 +104,10 @@ tests read from that array.
 
 `just install-skills` relinks these repository-owned skills without a
 checkout refresh. It does not refresh the generated `AGENTS.md` instructions.
-Installing `egm-design-check` makes the manual skill available; it does not activate the check or install its natural-language routing policy.
+Installing `egm-design-check` or `egm-drift-check` makes the manual skills available; it does not activate the check or install their natural-language routing policy.
+Use `/skill:egm-design-check <document-path>` for a named design review or `/skill:egm-drift-check <spec-path>` for a read-only comparison of one approved, implemented spec with the current checkout. Neither command runs automatically or adds an approval gate.
 Full install and update still reapply managed Prime settings and role defaults.
-The installer refuses a foreign `egm-design-check` destination instead of replacing it.
+The installer refuses a foreign `egm-design-check` or `egm-drift-check` destination instead of replacing it.
 
 ## Model ladder: `prime/anthropic.json` and `prime/openai.json`
 
