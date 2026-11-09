@@ -23,6 +23,8 @@ if [ -f "$skill" ]; then
         assert_contains "$body" "$disposition" "report defines $disposition"
     done
     assert_contains "$body" 'persistence.py' 'missing-source scenario explains incomplete coverage'
+    assert_contains "$body" 'verified at the selected revision' 'historical code cannot be labeled from current checkout'
+    assert_contains "$body" 'verify the actual source revision' 'reviewer checks revision before source conclusions'
 fi
 if [ -f "$readme" ]; then
     body=$(cat "$readme")
