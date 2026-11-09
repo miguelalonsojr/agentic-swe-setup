@@ -1,0 +1,7 @@
+# Optional EGM drift check
+
+`/skill:egm-drift-check <spec-path>` requests a one-off read-only comparison of a named approved and implemented spec with source in a named checkout. An explicit natural-language request naming that spec also selects the check. The current checkout revision is used unless the user selects another. Companion documents and other repositories are inspected only when explicitly selected. A missing or ambiguous spec or implementation scope needs clarification before review. Installing the skill, mentioning EGM, or completing a feature does not start a review.
+
+One fresh `general` child reads the spec and relevant source. The child may use bounded search and read tests, but does not execute tests or code, edit files, or spawn agents. File access is cooperative rather than enforced. The controller saves a unique session/task artifact and returns its link. Neither the spec nor source, earlier reports, or SDD ledger is changed.
+
+The report contains Scope, Confirmed divergence, Unresolved coverage, and one disposition: `Divergence found`, `No confirmed divergence in inspected scope`, or `Incomplete`. Missing necessary source, unsettled review, or contaminated input requires `Incomplete`. A missing symbol alone does not confirm divergence; an unreadable delegated implementation is unresolved, not proven matching. A clean result covers only the inspected scope and does not replace tests, human review, or implementation approval.
