@@ -16,7 +16,8 @@ LOCAL_SKILLS=(jira-fu routing-model-tiers cross-checking-claims search-fu
               finishing-a-development-branch systematic-debugging
               confluence-diagrams de-slop generating-design-doc low-level-design
               clean-architecture clean-coding ddd-expert design-patterns-expert
-              pragmatic-engineer system-designing egm-design-check egm-drift-check)
+              pragmatic-engineer system-designing egm-design-check egm-drift-check
+              show-me)
 
 HARNESSES=(prime)
 

@@ -53,7 +53,7 @@ rendered instructions is authoritative.
 
 ## Skills this repo ships
 
-All 26 skills listed below live under this repository’s `skills/` directory and
+All 27 skills listed below live under this repository’s `skills/` directory and
 are symlinked into Prime Agent. The old `~/.swe-skills` checkout is not needed
 for installation or update. These commands do not clone or fetch `swe-skills`.
 
@@ -75,6 +75,7 @@ checkout can break those links.
 | `agentic-manual-testing` | Tests pass and a change has a runnable surface: run it as a user would and record the evidence before claiming it works. |
 | `compound-step` | A branch or plan finishes: turn rulings, recurring findings, and corrections into small updates to instructions, skills, or memory. |
 | `codebase-walkthrough` | A human needs to understand code they did not write: a reading-order walkthrough with real snippets, and an interactive explanation on request. |
+| `show-me` | A user asks to see or simplify a codebase, design, diff, algorithm, or discussion with a compact visual. |
 | `finishing-a-development-branch` | Implementation is complete: tidy history, size report, PR description contract, compound step, then merge or PR. Forked from Superpowers at commit `b36e082`. |
 | `systematic-debugging` | Any bug or unexpected behavior, before proposing a fix. Forked from Superpowers at commit `b36e082`; adds `git bisect` and recovery. Its secret-safe `IDENTITY` checks and polluter-script command match v7.0.0. |
 | `confluence-diagrams` | Rendering Mermaid diagrams as images on Confluence Cloud and checking the published page. |
@@ -98,9 +99,11 @@ repository skill also wins a Superpowers collision.
 Each has a `SKILL.md` for agents, and a `README.md` aimed at a human. `jira-fu`
 and `search-fu` ship a script, and their `README.md` covers running it by hand.
 The rest are prose, so their `README.md` records where the skill came from
-instead. Add one by dropping a directory into `skills/` and adding its
-name to `LOCAL_SKILLS` in `scripts/lib.sh`; installation and the skill-name
-tests read from that array.
+instead. `show-me` includes the upstream MIT license and adapts HTML artifacts to
+Prime Agent; invoke it with `/skill:show-me` or ask for a visual explanation.
+Add one by dropping a directory into `skills/` and adding its name to
+`LOCAL_SKILLS` in `scripts/lib.sh`; installation and the skill-name tests read
+from that array.
 
 `just install-skills` relinks these repository-owned skills without a
 checkout refresh. It does not refresh the generated `AGENTS.md` instructions.

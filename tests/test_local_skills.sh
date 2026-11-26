@@ -8,6 +8,14 @@ set -uo pipefail
 # shellcheck source=/dev/null
 . "$REPO_ROOT/scripts/lib.sh"
 
+# The visual explanation skill must be installed by the local-skill linker.
+case " ${LOCAL_SKILLS[*]} " in
+    *" show-me "*) ;;
+    *) fail "show-me is missing from LOCAL_SKILLS" ;;
+esac
+assert_file "$REPO_ROOT/skills/show-me/SKILL.md" "show-me guide exists"
+assert_file "$REPO_ROOT/skills/show-me/README.md" "show-me provenance exists"
+
 # --- every declared skill exists in the repo, with the two required files ---
 for s in "${LOCAL_SKILLS[@]}"; do
     assert_file "$REPO_ROOT/skills/$s/SKILL.md" "skills/$s has a SKILL.md"
