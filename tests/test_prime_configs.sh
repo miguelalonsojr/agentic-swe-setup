@@ -117,26 +117,26 @@ for ag in implementer-strong reviewer-final; do
     assert_eq "$(jq -r --arg ag "$ag" '.agent[$ag].thinking' "$a")" "xhigh" "anthropic prime $ag runs at xhigh"
 done
 
-# --- OpenAI specifics: Prime's three model tiers can differ from OpenCode ---
+# --- OpenAI defaults and role-specific reasoning ---
 o="$REPO_ROOT/prime/openai.json"
-for ag in explore implementer-light; do
-    assert_eq "$(jq -r --arg ag "$ag" '.agent[$ag].model' "$o")" \
-        "openai-codex/gpt-6-luna" "openai prime $ag uses the light tier"
-done
-for ag in general implementer reviewer reviewer-lite; do
-    assert_eq "$(jq -r --arg ag "$ag" '.agent[$ag].model' "$o")" \
-        "openai-codex/gpt-6-sol" "openai prime $ag uses the default tier"
-done
-for ag in implementer-strong reviewer-final cross-checker; do
-    assert_eq "$(jq -r --arg ag "$ag" '.agent[$ag].model' "$o")" \
-        "openai-codex/gpt-6-astra" "openai prime $ag uses the strong tier"
-done
-assert_eq "$(jq -r '.settings.defaultModel' "$o")" "gpt-6-sol" \
-    "openai prime defaults to the Sol tier"
-assert_eq "$(jq -r '.agent["implementer-light"].thinking' "$o")" "low" \
-    "openai prime light tier thinks less"
-assert_eq "$(jq -r '.agent["implementer-strong"].thinking' "$o")" "high" \
-    "openai prime strong tier thinks more"
+assert_eq "$(jq -r '.settings.defaultModel' "$o")" "gpt-6.2-sol" \
+    "openai prime defaults to Sol 6.2"
+assert_eq "$(jq -r '.settings.defaultThinkingLevel' "$o")" "medium" \
+    "openai prime defaults to medium thinking"
+while read -r ag model thinking; do
+    assert_eq "$(jq -r --arg ag "$ag" '.agent[$ag] | .model + " " + .thinking' "$o")" \
+        "openai-codex/$model $thinking" "openai prime $ag model and thinking"
+done <<'ROLES'
+general            gpt-6.2-sol    low
+explore            gpt-6-luna     low
+implementer-light  gpt-6.1-terra  low
+implementer        gpt-6.2-sol    medium
+implementer-strong gpt-6.3-astra  high
+reviewer           gpt-6.2-sol    medium
+reviewer-final     gpt-6.3-astra  high
+reviewer-lite      gpt-6.1-terra  low
+cross-checker      gpt-6.3-astra  medium
+ROLES
 
 # --- Compaction: keep openai-codex sessions below its catalog limit ---
 # Prime Agent catalogs openai-codex GPT-6 models with a 272k context window.

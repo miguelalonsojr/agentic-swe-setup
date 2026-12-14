@@ -26,13 +26,15 @@ Ask what the task produces.
 | A list: cataloguing licences, pulling version pins, listing repository contents, extracting an interface, or reading known files for a factual answer. | Light |
 | A verdict: synthesis across sources, a feasibility call, a trade-off judgment, a design decision, or anything that changes the plan. | Default; use strong when the verdict is load-bearing. See `cross-checking-claims`. |
 
-A task that lists and judges is two tasks. Dispatch the light tier to enumerate, then give that result to the default or strong tier for judgment.
+Reuse current evidence for judgments. When a separate inventory is needed,
+batch related lookups in one exploration pass. Use the installed role table
+for mechanical edits and scoped re-reviews, not the exploration model.
 
 The light tier has a one-pass floor. Use it only for one pass over a known target. Route multi-step or iterative work to the default tier even when its output is list-shaped.
 
 ## Model discovery
 
-The role roster is not the model menu. Before a batch, run `await rlm.find_models("", limit=20)` in the Prime Agent REPL. The limit is capped at 20. For installed roles, use the provider-specific model and thinking level in the rendered `AGENTS.md` table.
+Before a batch, run `await rlm.find_models("", limit=20)`. The limit is capped at 20. If a selector is missing, search for its exact ID before concluding it is unavailable. Use the model and thinking level in the rendered `AGENTS.md` table.
 
 ## Dispatch
 

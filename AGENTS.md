@@ -220,6 +220,11 @@ for humans):
 
 ### Subagent-driven development routing
 
+Handle trivial lookups directly. Batch related lookups into one pass. When
+workflow rules permit delegation, use named workers for shell commands,
+tests, and long-running checks. Run independent substantive tasks in parallel
+when safe. Reuse current findings without skipping required reviews or tests.
+
 Use `subagent-driven-development` for role routing and fix handling.
 Use `routing-model-tiers` for model selection before each dispatch.
 Use `cross-checking-claims` before recording decision-changing findings.
@@ -240,18 +245,11 @@ Use these model strings only as Prime Agent `rlm.spawn(model=...)` selectors.
   handle = await rlm.spawn(task, name="reviewer", model="<!-- PRIME_AGENT_REVIEWER_MODEL -->", thinking="<!-- PRIME_AGENT_REVIEWER_THINKING -->")
   ```
 
-- `rlm.spawn()` accepts `name`, `model`, and optional `thinking`. An explicit model
-  is preserved; if unavailable, admission fails without fallback. Omitting
-  `model` inherits the parent model.
-- An explicit `thinking` level must be supported by the selected model or
-  admission fails. Omitting `thinking` inherits the parent's current effective
-  level, clamped to the selected child's supported levels.
-- Children reply with `await agent_message.send(msg, receiver_role='parent')`.
-  Ask for an explicit reply in the task text whenever you need the
-  DONE / DONE_WITH_CONCERNS / BLOCKED status back.
-- Prime Agent cannot enforce read-only tools per child. A spec marked
-  read-only must say so in the dispatch text: tell the reviewer to
-  report findings only and to make no edits.
+- Give workers only relevant context and artifact paths. Request a concise
+  status, findings, and evidence via `await agent_message.send(msg, receiver_role='parent')`.
+  Show relevant tool output, not entire logs.
+- Prime Agent cannot enforce read-only tools per child. Tell read-only
+  workers to report findings without edits.
 - Delete a child with `await rlm.delete_subagent(handle.rlm_child_id)` once its
   context is no longer needed.
 

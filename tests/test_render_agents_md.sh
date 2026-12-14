@@ -64,13 +64,13 @@ assert_contains "$prime_openai" '| Role | Model | Thinking |' \
     "Prime renders a Markdown table header"
 assert_contains "$prime_openai" '|---|---|---|' \
     "Prime renders a Markdown table separator"
-assert_contains "$prime_openai" '| `reviewer` | `openai-codex/gpt-6-sol` | `high` |' \
+assert_contains "$prime_openai" '| `reviewer` | `openai-codex/gpt-6.2-sol` | `medium` |' \
     "OpenAI Prime table uses the default tier"
-assert_contains "$prime_openai" '| `implementer-light` | `openai-codex/gpt-6-luna` | `low` |' \
-    "OpenAI Prime table uses the light tier"
-assert_contains "$prime_openai" '| `reviewer-final` | `openai-codex/gpt-6-astra` | `high` |' \
+assert_contains "$prime_openai" '| `implementer-light` | `openai-codex/gpt-6.1-terra` | `low` |' \
+    "OpenAI Prime table uses the Terra tier"
+assert_contains "$prime_openai" '| `reviewer-final` | `openai-codex/gpt-6.3-astra` | `high` |' \
     "OpenAI Prime table uses the strong tier"
-assert_contains "$prime_openai" 'model="openai-codex/gpt-6-sol", thinking="high"' \
+assert_contains "$prime_openai" 'model="openai-codex/gpt-6.2-sol", thinking="medium"' \
     "OpenAI Prime reviewer example uses the default tier"
 assert_not_contains "$prime_openai" 'anthropic' "OpenAI Prime render has no Anthropic selector"
 assert_not_contains "$prime_openai" 'claude' "OpenAI Prime render has no Claude model name"

@@ -122,33 +122,34 @@ authentication. Both provider files define each role's model and thinking level.
 | Key | Anthropic | OpenAI |
 |---|---|---|
 | `defaultProvider` | `anthropic` | `openai-codex` |
-| `defaultModel` | `claude-opus-5` | `gpt-6-sol` |
+| `defaultModel` | `claude-opus-5` | `gpt-6.2-sol` |
 | `defaultThinkingLevel` | `high` | `medium` |
 
-Prime Agent's model catalog assigns a 272,000-token context window to
-`openai-codex/gpt-6-*`. The same GPT-6 models expose a 1,050,000-token
-window through the OpenAI API, with long-context API pricing above 272,000
-input tokens. This setup uses `openai-codex`. Its 22,000-token reserve triggers
-automatic compaction above 250,000 tokens and keeps the most recent 20,000
-tokens unsummarized.
+For OpenAI, check that Prime lists `openai-codex/gpt-6.3-astra` before
+using the strong roles. If the catalog lacks it, configure the model in
+`~/.prime/agent/models.json` first. The installer does not add that override,
+and Prime rejects an unavailable selector rather than substituting a model.
+
+The OpenAI configuration reserves 22,000 tokens for compaction. With a
+272,000-token window, compaction starts above 250,000 tokens and keeps
+the most recent 20,000 tokens unsummarized.
 
 `defaultModel` is a bare model ID; `defaultProvider` supplies the prefix. The
 per-agent `model` fields use the `provider/id` selector that
-`rlm.spawn(task, ..., model=...)` expects. Prime's OpenAI roles use Luna 6 for exploration and mechanical tasks,
-Sol 6 for general work and per-task reviews, and Astra for escalations, final
-reviews, and independent checks.
+`rlm.spawn(task, ..., model=...)` expects. The controller uses medium thinking;
+the `general` worker uses the same model with low thinking.
 
 | Agent | Prime OpenAI model | Thinking |
 |---|---|---|
-| `general` | `openai-codex/gpt-6-sol` | `medium` |
-| `explore` | `openai-codex/gpt-6-luna` | `medium` |
-| `implementer-light` | `openai-codex/gpt-6-luna` | `low` |
-| `implementer` | `openai-codex/gpt-6-sol` | `medium` |
-| `implementer-strong` | `openai-codex/gpt-6-astra` | `high` |
-| `reviewer` | `openai-codex/gpt-6-sol` | `high` |
-| `reviewer-final` | `openai-codex/gpt-6-astra` | `high` |
-| `reviewer-lite` | `openai-codex/gpt-6-sol` | `medium` |
-| `cross-checker` | `openai-codex/gpt-6-astra` | `high` |
+| `general` | `openai-codex/gpt-6.2-sol` | `low` |
+| `explore` | `openai-codex/gpt-6-luna` | `low` |
+| `implementer-light` | `openai-codex/gpt-6.1-terra` | `low` |
+| `implementer` | `openai-codex/gpt-6.2-sol` | `medium` |
+| `implementer-strong` | `openai-codex/gpt-6.3-astra` | `high` |
+| `reviewer` | `openai-codex/gpt-6.2-sol` | `medium` |
+| `reviewer-final` | `openai-codex/gpt-6.3-astra` | `high` |
+| `reviewer-lite` | `openai-codex/gpt-6.1-terra` | `low` |
+| `cross-checker` | `openai-codex/gpt-6.3-astra` | `medium` |
 
 ## What the Prime Agent merge touches
 
