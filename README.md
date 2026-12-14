@@ -53,7 +53,7 @@ rendered instructions is authoritative.
 
 ## Skills this repo ships
 
-All 27 skills listed below live under this repository’s `skills/` directory and
+All 28 skills listed below live under this repository’s `skills/` directory and
 are symlinked into Prime Agent. The old `~/.swe-skills` checkout is not needed
 for installation or update. These commands do not clone or fetch `swe-skills`.
 
@@ -64,6 +64,7 @@ checkout can break those links.
 | Skill | Use it when |
 |---|---|
 | `jira-fu` | Filing a Jira epic with stories and sub-tasks from a written backlog, or creating more issues than is sane to click through by hand. |
+| `slack-fu` | Reading and verifying Slack messages or threads through Prime Agent’s Slack OAuth connection before using them as evidence. |
 | `routing-model-tiers` | Selecting a model for each subagent dispatch. |
 | `cross-checking-claims` | A subagent's finding is about to change a decision and needs an independent check and a primary source. |
 | `search-fu` | The harness has no configured web search, or a search result needs reading at its source before a claim is made from it. |

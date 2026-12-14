@@ -13,6 +13,10 @@ case " ${LOCAL_SKILLS[*]} " in
     *" show-me "*) ;;
     *) fail "show-me is missing from LOCAL_SKILLS" ;;
 esac
+case " ${LOCAL_SKILLS[*]} " in
+    *" slack-fu "*) ;;
+    *) fail "slack-fu is missing from LOCAL_SKILLS" ;;
+esac
 assert_file "$REPO_ROOT/skills/show-me/SKILL.md" "show-me guide exists"
 assert_file "$REPO_ROOT/skills/show-me/README.md" "show-me provenance exists"
 

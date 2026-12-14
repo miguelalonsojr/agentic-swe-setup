@@ -9,7 +9,7 @@ SUPERPOWERS_REPO="https://github.com/obra/superpowers"
 
 PRIME_AGENTS=(general explore implementer-light implementer implementer-strong reviewer reviewer-final reviewer-lite cross-checker)
 # Repository-owned skills override same-name Superpowers skills.
-LOCAL_SKILLS=(jira-fu routing-model-tiers cross-checking-claims search-fu
+LOCAL_SKILLS=(jira-fu slack-fu routing-model-tiers cross-checking-claims search-fu
               plain-technical-prose dispatching-parallel-agents
               subagent-driven-development using-git-worktrees using-superpowers
               agentic-manual-testing compound-step codebase-walkthrough
