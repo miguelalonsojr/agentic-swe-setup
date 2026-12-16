@@ -393,14 +393,14 @@ done
 # Registration is what makes a skill directory reachable: install, doctor and
 # uninstall all read LOCAL_SKILLS, so a directory missing from the array ships
 # as dead weight. The README table is the human-facing half of the same fact.
-for s in agentic-manual-testing compound-step codebase-walkthrough finishing-a-development-branch systematic-debugging; do
+for s in agentic-manual-testing compound-step codebase-walkthrough finishing-a-development-branch systematic-debugging neuron-fu; do
     case " ${LOCAL_SKILLS[*]} " in
         *" $s "*) ;;
         *) fail "LOCAL_SKILLS registers $s" ;;
     esac
 done
 readme=$(cat "$REPO_ROOT/README.md")
-for s in agentic-manual-testing compound-step codebase-walkthrough finishing-a-development-branch systematic-debugging; do
+for s in agentic-manual-testing compound-step codebase-walkthrough finishing-a-development-branch systematic-debugging neuron-fu; do
     assert_contains "$readme" "| \`$s\` |" "README skill table lists $s"
 done
 assert_contains "$readme" "Forked from Superpowers at commit \`b36e082\`" "README names the fork pin"
